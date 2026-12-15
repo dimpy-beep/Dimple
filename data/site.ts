@@ -14,10 +14,10 @@ const fr = (id: string) => `https://framerusercontent.com/images/${id}`;
 
 export const tools = [
   { name: "Figma", group: "Design", icon: fr("eHcWZUoQ2rdpCiIODIF4uSgaJQ.png"), text: "Wireframes, high-fidelity screens and clickable prototypes." },
-  { name: "Canva", group: "Design", icon: fr("NUc6L9C6fqCT2DVpeJjRkrP3YC8.png"), text: "EDIT ME: how you use Canva." },
-  { name: "Framer", group: "Design", icon: fr("9X1Z8yR5V8MR5qXM9Ow81OL8s.png"), text: "EDIT ME: how you use Framer." },
-  { name: "ChatGPT", group: "AI and Productivity", icon: fr("FB9Eo5TNIgUSVxRKjx4cmB2EQ.png"), text: "EDIT ME: how you use ChatGPT." },
-  { name: "Claude", group: "AI and Productivity", icon: fr("lcYzl5P6U5RK057UsMdnllvYbY.png"), text: "EDIT ME: how you use Claude." },
+  { name: "Canva", group: "Design", icon: fr("NUc6L9C6fqCT2DVpeJjRkrP3YC8.png"), text: "Logos and a few graphics." },
+  { name: "Framer", group: "Design", icon: fr("9X1Z8yR5V8MR5qXM9Ow81OL8s.png"), text: "Interactive web design." },
+  { name: "ChatGPT", group: "AI and Productivity", icon: fr("FB9Eo5TNIgUSVxRKjx4cmB2EQ.png"), text: "Secondary research and insights." },
+  { name: "Claude", group: "AI and Productivity", icon: fr("lcYzl5P6U5RK057UsMdnllvYbY.png"), text: "Creating flows, keeping the design system in one place and creating designs." },
 ];
 
 // evidenced=true means it appears in your current portfolio's process/tools content

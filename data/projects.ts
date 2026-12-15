@@ -17,7 +17,14 @@ export const projects: Project[] = [
     caseStudy: [
       { title: "Project overview", body: "SocioHood is a smart society management app that simplifies daily community life. From complaint resolution and visitor management to notices and emergency contacts, it brings everything residents need into one easy-to-use platform." },
       { title: "Problem and solution", points: ["Problem: residents struggled with an outdated and confusing interface.", "Solution: a seamless, user-friendly experience for residents, with a dashboard for admins."] },
-      { title: "My role and responsibilities", placeholder: "Add your role, scope and team here." },
+      { title: "My role and responsibilities", body: "I was the UI/UX designer on SocioHood, taking it from research to final screens for both the resident app and the admin dashboard.", points: [
+        "Ran user research: interviewed residents about everyday society problems, prepared the questionnaire and recorded their responses.",
+        "Reviewed competing apps (MyGate, Societynotebook, Adda 360) to find usability and performance gaps.",
+        "Turned the findings into pain points, goals, triggers and motivations to guide the design.",
+        "Mapped the structure with a sitemap and user flows to check the journey and fix break points early.",
+        "Created low-fidelity wireframes, then high-fidelity screens for the resident app.",
+        "Chose colours from a mood board and fonts from Google Fonts that work on both iOS and Android.",
+        "Designed the admin dashboard for tracking complaints, approvals and residents." ] },
       { title: "Research: primary", body: "I interviewed a few people about the problems they face in their society, prepared a questionnaire and recorded their statements for later reference." },
       { title: "Research: secondary insights", points: ["Awareness of competing apps in the market, such as MyGate, Societynotebook and Adda 360.", "Confusing interfaces where users get lost in the app.", "The purpose of the app is not served.", "Slow and laggy performance.", "Gaps in complaint resolution."] },
       { title: "Defining the problem", body: "I grouped the insights into smaller segments: pain points, goals, triggers and motivations." },
@@ -25,8 +32,9 @@ export const projects: Project[] = [
       { title: "Design decisions", points: ["Colours came from a mood board of references related to the product.", "Fonts were chosen from Google Fonts for reliable rendering on both iPhone and Android."] },
       { title: "Final UI screens", images: imgs("SocioHood app", ["FhRfyBp9nScNSIwAQ0si3hxnlgo.jpeg","emvb15epHeROoZQNxpGllojdQjs.jpeg","Ef11ktlHg4PeVP0toQkPSWgvSU.jpeg","hZqZuoPMjZW3zMF1Dy9eRX9kw.jpeg","LqgKlEjGlObbQXnajxhAwAJBA.jpeg","My7bl8xQdoVxwwrwjPffwOwUoU.jpeg"]) },
       { title: "Admin dashboard", body: "A central view for admins and society managers to track complaints, monitor approvals, manage residents and see insights.", images: imgs("SocioHood admin dashboard", ["jCibxwwJrD94mdi2HCvtOdNeVCo.png"]), wide: true },
-      { title: "Interactive prototype", placeholder: "Add your SocioHood Figma prototype link in data/projects.ts." },
-      { title: "Challenges and learnings", placeholder: "Add what you learned and what you would do differently." },
+      { title: "Challenges and learnings", body: "Not every society works the same way. Commercial and residential societies have different needs, and a residential society needs more modules and features to support residents' day-to-day lives than a commercial one does.", points: [
+        "Challenge: a single feature set doesn't suit every type of society, so choosing the right modules mattered.",
+        "Learning: understand how a society type actually works before deciding its features, because daily needs should drive the modules a product offers." ] },
     ] },
   { slug: "doggotel", name: "Doggotel", categories: ["Mobile Applications", "Web Apps & Dashboards"],
     description: "A pet boarding management and booking app with a companion dashboard.",
