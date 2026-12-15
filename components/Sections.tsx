@@ -17,11 +17,11 @@ export function Tools() {
             <h3 className="mb-4 text-lg font-semibold">{g}</h3>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {tools.filter((t) => t.group === g).map((t) => (
-                <li key={t.name}><Reveal>
-                  <div className="flex items-start gap-4 rounded-2xl bg-white p-5 shadow-card transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none">
+                <li key={t.name} className="h-full"><Reveal className="h-full">
+                  <div className="flex h-full min-h-[148px] items-start gap-4 rounded-2xl bg-white p-5 shadow-card transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={t.icon} alt="" width={48} height={48} loading="lazy" className="h-12 w-12 rounded-xl object-contain" />
-                    <div><h4 className="font-semibold">{t.name}</h4><p className="mt-1 text-sm leading-6 text-ink/80">{t.text}</p></div>
+                    <img src={t.icon} alt="" width={48} height={48} loading="lazy" className="h-12 w-12 shrink-0 rounded-xl object-contain" />
+                    <div className="min-w-0"><h4 className="font-semibold">{t.name}</h4><p className="mt-1 text-sm leading-6 text-ink/80">{t.text}</p></div>
                   </div>
                 </Reveal></li>
               ))}
