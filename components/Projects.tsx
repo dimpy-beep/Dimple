@@ -13,10 +13,11 @@ const useIso = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 export default function Projects() {
   const [cat, setCat] = useState<string>("All");
   const [i, setI] = useState(0);
+  const [exiting, setExiting] = useState(false);
   const [view, setView] = useState<{ p: number; i: number } | null>(null);
   const reduce = useReducedMotion();
   const x = useMotionValue(0);
-  const rotate = useTransform(x, [-260, 260], [-12, 12]);
+  const rotate = useTransform(x, [-300, 0, 300], [-14, 0, 14]);
   const nextStamp = useTransform(x, [-140, -40], [1, 0]);
   const backStamp = useTransform(x, [40, 140], [0, 1]);
   // cards behind the top one move up in step with the drag/exit, so nothing waits for the swap
@@ -34,22 +35,29 @@ export default function Projects() {
   const cur = n ? i % n : 0;
 
   // reset the drag offset after the new top card is in the DOM, before paint (no flicker)
-  useIso(() => { x.set(0); busy.current = false; }, [i, cat, x]);
+  useIso(() => { x.set(0); busy.current = false; setExiting(false); }, [i, cat, x]);
 
-  const go = (dir: 1 | -1) => {
+  // fling the top card off-screen. Starts fast (ease-out) so it carries the finger's momentum instead of
+  // starting from a standstill; faster flicks finish sooner.
+  const go = (dir: 1 | -1, velocity = 0) => {
     if (busy.current || n < 2) return;
     busy.current = true;
-    animate(x, -dir * (typeof window !== "undefined" ? window.innerWidth : 600), {
-      duration: reduce ? 0 : 0.3, ease: [0.32, 0, 0.67, 0],
-      onComplete: () => setI((v) => (v + dir + n) % n),
-    });
+    setExiting(true); // lock dragging while the card flies off, so the animation can't be interrupted
+    const w = typeof window !== "undefined" ? window.innerWidth : 600;
+    const dist = w * 0.9 + 200;
+    const target = -dir * dist;
+    const remaining = Math.abs(target - x.get());
+    const dur = reduce ? 0 : Math.min(0.38, Math.max(0.18, remaining / Math.max(Math.abs(velocity), 1400)));
+    animate(x, target, { duration: dur, ease: [0.2, 0.7, 0.3, 1], onComplete: () => setI((v) => (v + dir + n) % n) });
   };
   const pick = (c: string) => { setCat(c); setI(0); };
   const chip = (on: boolean) => `min-h-11 rounded-full px-4 text-sm font-medium transition-colors ${on ? "bg-violet text-white" : "bg-lav text-ink hover:bg-lav-deep"}`;
   const arrow = "grid h-12 w-12 place-items-center rounded-full bg-white text-violet-ink shadow-card ring-1 ring-lav-deep/60 hover:bg-lav disabled:opacity-40";
   const btn = "inline-flex min-h-11 items-center rounded-xl bg-violet px-4 text-sm font-medium text-white hover:bg-violet-ink";
   if (!n) return null;
-  const stack = [2, 1, 0].filter((k) => k < n).map((k) => ({ k, p: list[(cur + k) % n] }));
+  // keep DOM order stable (layering is done with zIndex) so React never moves nodes mid-swipe
+  const stack = [2, 1, 0].filter((k) => k < n).map((k) => ({ k, p: list[(cur + k) % n] }))
+    .sort((a, b) => list.indexOf(a.p) - list.indexOf(b.p));
 
   return (
     <section id="projects" aria-labelledby="projects-h" className="mx-auto max-w-6xl px-5 py-20">
@@ -67,19 +75,19 @@ export default function Projects() {
             return (
               <motion.article key={p.slug} aria-hidden={!top}
                 {...(top ? { "aria-roledescription": "slide", "aria-label": `${cur + 1} of ${n}: ${p.name}` } : {})}
-                drag={top ? "x" : false} dragMomentum={false}
+                drag="x" dragListener={top && !exiting} dragMomentum={false} dragElastic={0}
                 style={top ? { x, rotate: reduce ? 0 : rotate, zIndex: 3, willChange: "transform" } : { ...behind[k]!, zIndex: 3 - k, pointerEvents: "none", willChange: "transform" }}
                 onPointerDown={() => { moved.current = false; }}
                 onDragStart={() => { moved.current = true; }}
                 onClickCapture={(e) => { if (moved.current) { e.preventDefault(); e.stopPropagation(); moved.current = false; } }}
                 onDragEnd={(_, info) => {
-                  if (info.offset.x < -100 || info.velocity.x < -500) go(1);
-                  else if (info.offset.x > 100 || info.velocity.x > 500) go(-1);
-                  else animate(x, 0, { type: "spring", stiffness: 420, damping: 32 });
+                  if (info.offset.x < -90 || info.velocity.x < -450) go(1, info.velocity.x);
+                  else if (info.offset.x > 90 || info.velocity.x > 450) go(-1, info.velocity.x);
+                  else animate(x, 0, { type: "spring", stiffness: 520, damping: 34, velocity: info.velocity.x });
                 }}
                 className={`absolute inset-0 flex touch-pan-y flex-col overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-lav-deep/60 ${top ? "cursor-grab active:cursor-grabbing" : ""}`}>
                 <div className="relative min-h-0 flex-1 bg-lav">
-                  <Image src={p.images[0].src} alt={top ? p.images[0].alt : ""} fill quality={70} loading="eager" priority={top}
+                  <Image src={p.cover ?? p.images[0].src} alt={top ? p.images[0].alt : ""} fill quality={70} loading="eager" priority={top}
                     sizes="(max-width: 480px) 92vw, 420px" draggable={false} className="select-none object-cover object-top" />
                 </div>
                 <div className="shrink-0 p-5">
