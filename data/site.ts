@@ -34,9 +34,9 @@ export const skillGroups = [
     ["Problem Solving", true], ["Requirements Analysis", false], ["Competitor Analysis", true], ["Feature Analysis", false], ["Dashboard Design", true] ] },
 ] as { name: string; skills: [string, boolean][] }[];
 
-// Hobby images from your current "Things I Love Doing" area. Captions are placeholders.
+// Hobby images from your current "Things I Love Doing" area.
 export const hobbies = [
-  ["nznzt10Cbau146zYQT3DDYzEGk.png", "Caption 1"], ["vvknAhpJ2tbFdoFtAh7WaG9V7XE.png", "Caption 2"],
-  ["l3EfIO50cSq5bwD0y18cxE6A.png", "Caption 3"], ["6jXdaakVHV6p9TNVlppWu6crtM0.png", "Caption 4"],
-  ["FFp3R8P74f9r5NLhB89vay7PfM.png", "Caption 5"], ["lDsatkb75O8VY6nIEEiUYLh4vpw.jpeg", "Caption 6"],
+  ["nznzt10Cbau146zYQT3DDYzEGk.png", "A little magic, always. ✨"], ["vvknAhpJ2tbFdoFtAh7WaG9V7XE.png", "Lost in fictional worlds & plot twists. 📚"],
+  ["l3EfIO50cSq5bwD0y18cxE6A.png", "Anime, art & a little chaos. 🎨"], ["6jXdaakVHV6p9TNVlppWu6crtM0.png", "My comfort zone? One more episode. 🍿"],
+  ["FFp3R8P74f9r5NLhB89vay7PfM.png", "Chasing sunsets and collecting moments. 🌅"], ["lDsatkb75O8VY6nIEEiUYLh4vpw.jpeg", "The creative mind behind the pixels. 💜"],
 ].map(([id, caption]) => ({ src: fr(id), caption }));
