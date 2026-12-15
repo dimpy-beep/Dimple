@@ -19,6 +19,13 @@ export default function Projects() {
   const rotate = useTransform(x, [-260, 260], [-12, 12]);
   const nextStamp = useTransform(x, [-140, -40], [1, 0]);
   const backStamp = useTransform(x, [40, 140], [0, 1]);
+  // cards behind the top one move up in step with the drag/exit, so nothing waits for the swap
+  const prog = useTransform(x, (v) => Math.min(Math.abs(v) / 280, 1));
+  const behind = [
+    null,
+    { scale: useTransform(prog, [0, 1], [0.95, 1]), y: useTransform(prog, [0, 1], [16, 0]), opacity: useTransform(prog, [0, 1], [0.8, 1]) },
+    { scale: useTransform(prog, [0, 1], [0.9, 0.95]), y: useTransform(prog, [0, 1], [32, 16]), opacity: useTransform(prog, [0, 1], [0.6, 0.8]) },
+  ];
   const busy = useRef(false);
   const moved = useRef(false);
 
@@ -33,7 +40,7 @@ export default function Projects() {
     if (busy.current || n < 2) return;
     busy.current = true;
     animate(x, -dir * (typeof window !== "undefined" ? window.innerWidth : 600), {
-      duration: reduce ? 0 : 0.22, ease: "easeIn",
+      duration: reduce ? 0 : 0.3, ease: [0.32, 0, 0.67, 0],
       onComplete: () => setI((v) => (v + dir + n) % n),
     });
   };
@@ -60,11 +67,8 @@ export default function Projects() {
             return (
               <motion.article key={p.slug} aria-hidden={!top}
                 {...(top ? { "aria-roledescription": "slide", "aria-label": `${cur + 1} of ${n}: ${p.name}` } : {})}
-                initial={false}
-                animate={{ scale: 1 - k * 0.05, y: k * 16, opacity: top ? 1 : 1 - k * 0.2 }}
-                transition={{ type: "spring", stiffness: 320, damping: 32 }}
                 drag={top ? "x" : false} dragMomentum={false}
-                style={top ? { x, rotate: reduce ? 0 : rotate, zIndex: 3, willChange: "transform" } : { zIndex: 3 - k, pointerEvents: "none" }}
+                style={top ? { x, rotate: reduce ? 0 : rotate, zIndex: 3, willChange: "transform" } : { ...behind[k]!, zIndex: 3 - k, pointerEvents: "none", willChange: "transform" }}
                 onPointerDown={() => { moved.current = false; }}
                 onDragStart={() => { moved.current = true; }}
                 onClickCapture={(e) => { if (moved.current) { e.preventDefault(); e.stopPropagation(); moved.current = false; } }}
@@ -75,7 +79,7 @@ export default function Projects() {
                 }}
                 className={`absolute inset-0 flex touch-pan-y flex-col overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-lav-deep/60 ${top ? "cursor-grab active:cursor-grabbing" : ""}`}>
                 <div className="relative min-h-0 flex-1 bg-lav">
-                  <Image src={p.images[0].src} alt={top ? p.images[0].alt : ""} fill quality={70} priority={top}
+                  <Image src={p.images[0].src} alt={top ? p.images[0].alt : ""} fill quality={70} loading="eager" priority={top}
                     sizes="(max-width: 480px) 92vw, 420px" draggable={false} className="select-none object-cover object-top" />
                 </div>
                 <div className="shrink-0 p-5">
