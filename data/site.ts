@@ -34,9 +34,19 @@ export const skillGroups = [
     ["Problem Solving", true], ["Requirements Analysis", false], ["Competitor Analysis", true], ["Feature Analysis", false], ["Dashboard Design", true] ] },
 ] as { name: string; skills: [string, boolean][] }[];
 
-// Hobby images from your current "Things I Love Doing" area.
+// Hobby images from your current "Things I Love Doing" area. Captions are placeholders.
 export const hobbies = [
-  ["nznzt10Cbau146zYQT3DDYzEGk.png", "A little magic, always. ✨"], ["vvknAhpJ2tbFdoFtAh7WaG9V7XE.png", "Lost in fictional worlds & plot twists. 📚"],
-  ["l3EfIO50cSq5bwD0y18cxE6A.png", "Anime, art & a little chaos. 🎨"], ["6jXdaakVHV6p9TNVlppWu6crtM0.png", "My comfort zone? One more episode. 🍿"],
-  ["FFp3R8P74f9r5NLhB89vay7PfM.png", "Chasing sunsets and collecting moments. 🌅"], ["lDsatkb75O8VY6nIEEiUYLh4vpw.jpeg", "The creative mind behind the pixels. 💜"],
+  ["nznzt10Cbau146zYQT3DDYzEGk.png", "Caption 1"], ["vvknAhpJ2tbFdoFtAh7WaG9V7XE.png", "Caption 2"],
+  ["l3EfIO50cSq5bwD0y18cxE6A.png", "Caption 3"], ["6jXdaakVHV6p9TNVlppWu6crtM0.png", "Caption 4"],
+  ["FFp3R8P74f9r5NLhB89vay7PfM.png", "Caption 5"], ["lDsatkb75O8VY6nIEEiUYLh4vpw.jpeg", "Caption 6"],
 ].map(([id, caption]) => ({ src: fr(id), caption }));
+
+// "How I work" steps, edit freely. Based on the process shown in your SocioHood case study.
+export const process = [
+  { title: "Research", text: "Interviews with users and a review of competing products." },
+  { title: "Define", text: "Grouping insights into pain points, goals, triggers and motivations." },
+  { title: "Flows", text: "Sitemaps and user flows to check the journey and catch break points early." },
+  { title: "Wireframes", text: "Low-fidelity layouts to settle structure before any visual styling." },
+  { title: "UI", text: "A mood board, colours and typography turned into high-fidelity screens." },
+  { title: "Prototype", text: "Clickable Figma prototypes to walk through the experience." },
+];

@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUp, Menu, X } from "lucide-react";
 
-const links = [["projects", "Projects"], ["tools", "Tools"], ["skills", "Skills"], ["beyond", "Beyond design"], ["connect", "Connect"]];
+const links = [["projects", "Projects"], ["process", "Process"], ["tools", "Tools"], ["skills", "Skills"], ["beyond", "Beyond design"], ["connect", "Connect"]];
 
 export default function Nav() {
   const [active, setActive] = useState("");

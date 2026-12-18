@@ -5,7 +5,7 @@ export const categories = ["Mobile Applications", "Web Apps & Dashboards", "SaaS
 
 export type Section = { title: string; body?: string; points?: string[]; images?: { src: string; alt: string }[]; placeholder?: string; wide?: boolean };
 export type Project = {
-  slug: string; cover?: string; name: string; categories: string[]; description: string;
+  slug: string; name: string; categories: string[]; description: string;
   images: { src: string; alt: string }[]; prototypes?: { label: string; url: string }[];
   caseStudy?: Section[];
 };
@@ -54,7 +54,7 @@ export const projects: Project[] = [
     ] },
   { slug: "wizyards", name: "Wizyards", categories: ["Website Design", "Web Apps & Dashboards"], description: "A real estate website and dashboard.",
     images: imgs("Wizyards", ["gSPRHObPkAN9W6EULbzu1j7YVA.png","VBhFUHGnwOPPyxsGCGEMyhhaQY.png","ueDOU93z0c03nRTSFDPP1sKRIY.png"]) },
-  { slug: "translogix-titans", cover: "/projects/translogix-titans/cover.jpg", name: "TransLogix Titans", categories: ["Web Apps & Dashboards", "SaaS / Enterprise"], description: "A cargo import and export tracking dashboard for logistics teams, covering shipments, documents, live maps and analytics.",
+  { slug: "translogix-titans", name: "TransLogix Titans", categories: ["Web Apps & Dashboards", "SaaS / Enterprise"], description: "A cargo import and export tracking dashboard for logistics teams, covering shipments, documents, live maps and analytics.",
     images: [
       { src: "/projects/translogix-titans/01-dashboard.png", alt: "TransLogix Titans: Dashboard with order info, shipment overview and recently delivered" },
       { src: "/projects/translogix-titans/02-login.png", alt: "TransLogix Titans: Log in screen" },
@@ -67,7 +67,7 @@ export const projects: Project[] = [
       { src: "/projects/translogix-titans/09-cargo-map.png", alt: "TransLogix Titans: Live cargo map" },
       { src: "/projects/translogix-titans/10-analytics.png", alt: "TransLogix Titans: Analytics overview" },
     ] },
-  { slug: "procam-group", cover: "/projects/procam-group/cover.jpg", name: "Procam Group", categories: ["Website Design"], description: "A corporate website for a logistics and warehousing company, covering services, infrastructure, technology, industries served and blogs.",
+  { slug: "procam-group", name: "Procam Group", categories: ["Website Design"], description: "A corporate website for a logistics and warehousing company, covering services, infrastructure, technology, industries served and blogs.",
     images: [
       { src: "/projects/procam-group/01-homepage.jpg", alt: "Procam Group website: Homepage" },
       { src: "/projects/procam-group/02-about-us.jpg", alt: "Procam Group website: About us" },
@@ -79,7 +79,7 @@ export const projects: Project[] = [
       { src: "/projects/procam-group/08-blog-details.jpg", alt: "Procam Group website: Blog details" },
       { src: "/projects/procam-group/09-contact-us.jpg", alt: "Procam Group website: Contact us" },
     ] },
-  { slug: "green-earth-organics", cover: "/projects/green-earth-organics/cover.jpg", name: "Green Earth Organics", categories: ["Website Design", "E-commerce"], description: "An organic food e-commerce website with shop, product, cart, checkout, wishlist, combo deals, blogs and contact pages.",
+  { slug: "green-earth-organics", name: "Green Earth Organics", categories: ["Website Design", "E-commerce"], description: "An organic food e-commerce website with shop, product, cart, checkout, wishlist, combo deals, blogs and contact pages.",
     images: [
       { src: "/projects/green-earth-organics/01-homepage.jpg", alt: "Green Earth Organics website: Homepage" },
       { src: "/projects/green-earth-organics/02-shop-now.jpg", alt: "Green Earth Organics website: Shop Now with filters" },
