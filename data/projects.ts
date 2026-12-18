@@ -11,7 +11,7 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  { slug: "sociohood", name: "SocioHood", categories: ["Mobile Applications", "Web Apps & Dashboards"],
+  { slug: "sociohood", name: "SocioHood", categories: ["Mobile Applications"],
     description: "A smart society management app and admin dashboard that brings complaints, visitors, notices and emergency contacts into one place.",
     images: imgs("SocioHood", ["yXJlsP8prIKS3vU7BjYCIMIrhc.png","FhRfyBp9nScNSIwAQ0si3hxnlgo.jpeg","emvb15epHeROoZQNxpGllojdQjs.jpeg","Ef11ktlHg4PeVP0toQkPSWgvSU.jpeg","hZqZuoPMjZW3zMF1Dy9eRX9kw.jpeg","LqgKlEjGlObbQXnajxhAwAJBA.jpeg","My7bl8xQdoVxwwrwjPffwOwUoU.jpeg","jCibxwwJrD94mdi2HCvtOdNeVCo.png","mUqcjHozHc7fYWfgcrBgDCdqY.png"]),
     caseStudy: [
@@ -36,7 +36,7 @@ export const projects: Project[] = [
         "Challenge: a single feature set doesn't suit every type of society, so choosing the right modules mattered.",
         "Learning: understand how a society type actually works before deciding its features, because daily needs should drive the modules a product offers." ] },
     ] },
-  { slug: "doggotel", name: "Doggotel", categories: ["Mobile Applications", "Web Apps & Dashboards"],
+  { slug: "doggotel", name: "Doggotel", categories: ["Mobile Applications"],
     description: "A pet boarding management and booking app with a companion dashboard.",
     images: imgs("Doggotel", ["PwZRZZvQp4O9PeLrWICGzcDBT0.png","tmQqDu15owbRtYZ7EbbDQNPowU4.png"]),
     prototypes: [
