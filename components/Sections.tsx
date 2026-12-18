@@ -1,5 +1,6 @@
 "use client";
 import { Download, Linkedin, Mail } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 import { hobbies, site, skillGroups, SHOW_UNCONFIRMED_SKILLS, tools } from "@/data/site";
 import SectionTitle from "./SectionTitle";
@@ -48,21 +49,43 @@ export function Tools() {
   );
 }
 
+type Skill = [string, boolean, "lg" | "md" | "sm"];
+const pillStyle = {
+  lg: "bg-violet-ink px-5 py-2.5 text-lg font-medium text-white shadow-card",
+  md: "bg-lav px-4 py-2 text-base text-ink",
+  sm: "bg-white px-3 py-1.5 text-sm text-ink/80 ring-1 ring-lav-deep",
+};
+const tilt = [-3, 2, -1.5, 3, -2, 1];
+
+function Pill({ s, i }: { s: Skill; i: number }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.li className={`cursor-default rounded-full ${pillStyle[s[2]]}`}
+      animate={reduce ? { rotate: 0 } : { y: [0, -5, 0], rotate: tilt[i % tilt.length] }}
+      transition={reduce ? undefined : { y: { duration: 3 + (i % 4) * 0.7, repeat: Infinity, ease: "easeInOut", delay: (i % 5) * 0.3 }, rotate: { duration: 0 } }}
+      whileHover={{ scale: 1.12, rotate: 0 }}>
+      {s[0]}
+    </motion.li>
+  );
+}
+
 export function Skills() {
   return (
     <section id="skills" aria-labelledby="skills-h" className="mx-auto max-w-6xl px-5 py-20">
       <SectionTitle id="skills-h">My design skills</SectionTitle>
-      <div className="grid gap-6 md:grid-cols-2">
-        {skillGroups.map((g) => {
-          const items = g.skills.filter(([, ok]) => ok || SHOW_UNCONFIRMED_SKILLS);
+      <div className="grid gap-x-10 gap-y-12 md:grid-cols-2">
+        {skillGroups.map((g, gi) => {
+          const items = (g.skills as Skill[]).filter(([, ok]) => ok || SHOW_UNCONFIRMED_SKILLS);
           if (!items.length) return null;
+          const half = Math.ceil(items.length / 2);
+          const top = items.slice(0, half), bottom = items.slice(half);
           return (
             <Reveal key={g.name}>
-              <div className="h-full rounded-3xl bg-white p-6 shadow-card ring-1 ring-lav-deep/60">
-                <h3 className="text-xl font-semibold text-violet-ink">{g.name}</h3>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {items.map(([s]) => <li key={s} className="rounded-full bg-lav px-4 py-2 text-sm transition-colors hover:bg-violet hover:text-white">{s}</li>)}
-                </ul>
+              <div role="group" aria-labelledby={`skill-group-${gi}`} className="relative isolate flex flex-col items-center px-4 py-10 text-center">
+                <span aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(closest-side,#EDE8FB,transparent)]" />
+                <h3 id={`skill-group-${gi}`} className="order-2 my-6 text-3xl font-semibold text-violet-ink sm:text-4xl">{g.name}</h3>
+                <ul className="order-1 flex flex-wrap items-center justify-center gap-3">{top.map((s, i) => <Pill key={s[0]} s={s} i={i + gi} />)}</ul>
+                {bottom.length > 0 && <ul className="order-3 flex flex-wrap items-center justify-center gap-3">{bottom.map((s, i) => <Pill key={s[0]} s={s} i={i + half + gi} />)}</ul>}
               </div>
             </Reveal>
           );
