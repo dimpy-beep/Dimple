@@ -34,11 +34,11 @@ export const skillGroups = [
     ["Problem Solving", true], ["Requirements Analysis", false], ["Competitor Analysis", true], ["Feature Analysis", false], ["Dashboard Design", true] ] },
 ] as { name: string; skills: [string, boolean][] }[];
 
-// Hobby images from your current "Things I Love Doing" area. Captions are placeholders.
+// Hobby photos from your current "Things I Love Doing" area, in order: Hogwarts Legacy, books, game art, Prime Video, beach sunset, portrait.
 export const hobbies = [
-  ["nznzt10Cbau146zYQT3DDYzEGk.png", "Caption 1"], ["vvknAhpJ2tbFdoFtAh7WaG9V7XE.png", "Caption 2"],
-  ["l3EfIO50cSq5bwD0y18cxE6A.png", "Caption 3"], ["6jXdaakVHV6p9TNVlppWu6crtM0.png", "Caption 4"],
-  ["FFp3R8P74f9r5NLhB89vay7PfM.png", "Caption 5"], ["lDsatkb75O8VY6nIEEiUYLh4vpw.jpeg", "Caption 6"],
+  ["nznzt10Cbau146zYQT3DDYzEGk.png", "Still waiting for my Hogwarts letter."], ["vvknAhpJ2tbFdoFtAh7WaG9V7XE.png", "One more chapter. Always one more."],
+  ["l3EfIO50cSq5bwD0y18cxE6A.png", "Queue up, squad. Game on."], ["6jXdaakVHV6p9TNVlppWu6crtM0.png", "Watchlist: endless. Sleep: optional."],
+  ["FFp3R8P74f9r5NLhB89vay7PfM.png", "Sunsets are my reset button."], ["lDsatkb75O8VY6nIEEiUYLh4vpw.jpeg", "Main character energy, no script."],
 ].map(([id, caption]) => ({ src: fr(id), caption }));
 
 // "How I work" steps, edit freely. Based on the process shown in your SocioHood case study.
