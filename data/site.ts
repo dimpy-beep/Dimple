@@ -41,12 +41,18 @@ export const hobbies = [
   ["FFp3R8P74f9r5NLhB89vay7PfM.png", "Sunsets are my reset button."], ["lDsatkb75O8VY6nIEEiUYLh4vpw.jpeg", "Main character energy, no script."],
 ].map(([id, caption]) => ({ src: fr(id), caption }));
 
-// "How I work" steps, edit freely. Based on the process shown in your SocioHood case study.
+// "How I work" steps, edit freely. Details come from the process described on your portfolio and SocioHood case study.
 export const process = [
-  { title: "Research", text: "Interviews with users and a review of competing products." },
-  { title: "Define", text: "Grouping insights into pain points, goals, triggers and motivations." },
-  { title: "Flows", text: "Sitemaps and user flows to check the journey and catch break points early." },
-  { title: "Wireframes", text: "Low-fidelity layouts to settle structure before any visual styling." },
-  { title: "UI", text: "A mood board, colours and typography turned into high-fidelity screens." },
-  { title: "Prototype", text: "Clickable Figma prototypes to walk through the experience." },
+  { title: "Research", text: "Interviews with users and a review of competing products.", tools: ["ChatGPT"],
+    details: ["Primary research: interviews with a few people about the problems they face, backed by a questionnaire and recorded statements.", "Secondary research: studying competing apps to spot confusing interfaces, slow performance and gaps."] },
+  { title: "Define", text: "Grouping insights into pain points, goals, triggers and motivations.", tools: [] as string[],
+    details: ["After gathering insights, I group them into smaller segments: pain points, goals, triggers and motivations."] },
+  { title: "Flows", text: "Sitemaps and user flows to check the journey and catch break points early.", tools: ["Claude"],
+    details: ["A sitemap maps every page or screen in the product.", "I use it to check the flow, understand the user journey and fix break points straight away."] },
+  { title: "Wireframes", text: "Low-fidelity layouts to settle structure before any visual styling.", tools: ["Figma"],
+    details: ["Low-fidelity layouts with menus, sections, boxes and text blocks.", "They help me work out the structure before I build the high-fidelity version."] },
+  { title: "UI", text: "A mood board, colours and typography turned into high-fidelity screens.", tools: ["Figma", "Canva"],
+    details: ["I build a mood board of pictures and inspiration related to the product to choose colours.", "Fonts come from Google Fonts, which render well on both iPhone and Android."] },
+  { title: "Prototype", text: "Clickable Figma prototypes to walk through the experience.", tools: ["Figma"],
+    details: ["Prototypes let me test ideas early: does the flow make sense, do users know what to do, does anything feel confusing?", "Fixing problems at this stage is far easier and cheaper than after development starts."] },
 ];
