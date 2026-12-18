@@ -6,28 +6,43 @@ import SectionTitle from "./SectionTitle";
 import Reveal from "./Reveal";
 import Lightbox from "./Lightbox";
 
+function ToolCard({ t }: { t: (typeof tools)[number] }) {
+  const lg = t.size === "lg", md = t.size === "md";
+  const span = lg ? "sm:col-span-2 lg:row-span-2" : md ? "lg:row-span-2" : "lg:col-span-2";
+  const bg = lg ? "bg-gradient-to-br from-violet/25 via-white to-lav" : md ? "bg-gradient-to-b from-lav to-white" : "bg-gradient-to-r from-white to-lav";
+  const logo = lg ? "h-20 w-20" : md ? "h-14 w-14" : "h-12 w-12";
+  return (
+    <li className={`${span} h-full`}>
+      <Reveal className="h-full">
+        <div
+          onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`); e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`); }}
+          className={`group relative flex h-full overflow-hidden rounded-3xl ring-1 ring-lav-deep/60 shadow-card transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none ${bg} ${lg ? "flex-col justify-between p-7" : md ? "flex-col justify-between p-5" : "items-center gap-4 p-5"}`}>
+          <span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 bg-[radial-gradient(260px_circle_at_var(--mx,50%)_var(--my,50%),rgba(139,124,246,0.22),transparent_65%)]" />
+          <div className={`relative flex ${lg || md ? "items-start justify-between" : ""}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={t.icon} alt="" width={80} height={80} loading="lazy" className={`${logo} shrink-0 rounded-2xl object-contain transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none`} />
+            {lg && <span className="rounded-full bg-violet px-3 py-1 text-xs font-medium text-white">Primary tool</span>}
+          </div>
+          <div className="relative">
+            <p className="text-xs font-medium uppercase tracking-wide text-violet-ink/80">{t.group}</p>
+            <h3 className={`font-semibold ${lg ? "mt-1 text-3xl" : "text-xl"}`}>{t.name}</h3>
+            <p className={`mt-1 leading-6 text-ink/80 ${lg ? "max-w-md text-base" : "text-sm"}`}>{t.text}</p>
+            {(lg || md) && <ul className="mt-4 flex flex-wrap gap-2">{t.tags.map((x) => <li key={x} className="rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-violet-ink ring-1 ring-lav-deep">{x}</li>)}</ul>}
+          </div>
+        </div>
+      </Reveal>
+    </li>
+  );
+}
+
 export function Tools() {
-  const groups = ["Design", "AI and Productivity"];
   return (
     <section id="tools" aria-labelledby="tools-h" className="bg-lav py-20">
       <div className="mx-auto max-w-6xl px-5">
         <SectionTitle id="tools-h">Tools I use</SectionTitle>
-        {groups.map((g) => (
-          <div key={g} className="mb-8">
-            <h3 className="mb-4 text-lg font-semibold">{g}</h3>
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {tools.filter((t) => t.group === g).map((t) => (
-                <li key={t.name} className="h-full"><Reveal className="h-full">
-                  <div className="flex h-full min-h-[7.5rem] items-start gap-4 rounded-2xl bg-white p-5 shadow-card transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={t.icon} alt="" width={48} height={48} loading="lazy" className="h-12 w-12 rounded-xl object-contain" />
-                    <div><h4 className="font-semibold">{t.name}</h4><p className="mt-1 text-sm leading-6 text-ink/80">{t.text}</p></div>
-                  </div>
-                </Reveal></li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <ul className="grid gap-4 sm:grid-cols-2 lg:auto-rows-[160px] lg:grid-cols-4">
+          {tools.map((t) => <ToolCard key={t.name} t={t} />)}
+        </ul>
       </div>
     </section>
   );
