@@ -20,19 +20,19 @@ export const tools = [
   { name: "Claude", size: "sm", tags: ["User flows", "Design system"], group: "AI and Productivity", icon: fr("lcYzl5P6U5RK057UsMdnllvYbY.png"), text: "I use it to create user flows, keep my design system organised in one place and develop design ideas." },
 ];
 
-// evidenced=true means it appears in your current portfolio's process/tools content
+// [name, evidenced, size]. evidenced=true means it appears in your portfolio work. size: "lg" | "md" | "sm" sets the pill size (your strongest skills should be "lg").
 export const skillGroups = [
   { name: "UX Design", skills: [
-    ["User Research", true], ["User Interviews", true], ["User Personas", false], ["User Journey Mapping", false],
-    ["Information Architecture", true], ["User Flows", true], ["Sitemap Creation", true], ["Usability Testing", false] ] },
+    ["User Research", true, "lg"], ["User Interviews", true, "md"], ["User Personas", false, "sm"], ["User Journey Mapping", false, "sm"],
+    ["Information Architecture", true, "md"], ["User Flows", true, "lg"], ["Sitemap Creation", true, "sm"], ["Usability Testing", false, "sm"] ] },
   { name: "UI Design", skills: [
-    ["Wireframing", true], ["High-Fidelity Design", true], ["Visual Design", true], ["Design Systems", false],
-    ["Typography", true], ["Colour Theory", true], ["Responsive Design", false] ] },
+    ["Wireframing", true, "lg"], ["High-Fidelity Design", true, "lg"], ["Visual Design", true, "sm"], ["Design Systems", false, "sm"],
+    ["Typography", true, "md"], ["Colour Theory", true, "md"], ["Responsive Design", false, "sm"] ] },
   { name: "Interaction Design", skills: [
-    ["Prototyping", true], ["Interaction Design", false], ["Micro-interactions", false], ["Navigation Design", false], ["User Experience Optimization", false] ] },
+    ["Prototyping", true, "lg"], ["Interaction Design", false, "sm"], ["Micro-interactions", false, "sm"], ["Navigation Design", false, "sm"], ["User Experience Optimization", false, "sm"] ] },
   { name: "Product Design", skills: [
-    ["Problem Solving", true], ["Requirements Analysis", false], ["Competitor Analysis", true], ["Feature Analysis", false], ["Dashboard Design", true] ] },
-] as { name: string; skills: [string, boolean][] }[];
+    ["Problem Solving", true, "md"], ["Requirements Analysis", false, "sm"], ["Competitor Analysis", true, "md"], ["Feature Analysis", false, "sm"], ["Dashboard Design", true, "lg"] ] },
+] as { name: string; skills: [string, boolean, "lg" | "md" | "sm"][] }[];
 
 // Hobby photos from your current "Things I Love Doing" area, in order: Hogwarts Legacy, books, game art, Prime Video, beach sunset, portrait.
 export const hobbies = [
