@@ -13,11 +13,11 @@ export const SHOW_UNCONFIRMED_SKILLS = false; // set true to show skills not yet
 const fr = (id: string) => `https://framerusercontent.com/images/${id}`;
 
 export const tools = [
-  { name: "Figma", group: "Design", icon: fr("eHcWZUoQ2rdpCiIODIF4uSgaJQ.png"), text: "My primary design tool. I use it for wireframes, high-fidelity screens and clickable prototypes." },
-  { name: "Canva", group: "Design", icon: fr("NUc6L9C6fqCT2DVpeJjRkrP3YC8.png"), text: "I use it to create logos and supporting graphics that complement my interface designs." },
-  { name: "Framer", group: "Design", icon: fr("9X1Z8yR5V8MR5qXM9Ow81OL8s.png"), text: "I use it to design interactive, responsive websites and publish them as live pages." },
-  { name: "ChatGPT", group: "AI and Productivity", icon: fr("FB9Eo5TNIgUSVxRKjx4cmB2EQ.png"), text: "I use it for secondary research, gathering and organising insights that inform my design decisions." },
-  { name: "Claude", group: "AI and Productivity", icon: fr("lcYzl5P6U5RK057UsMdnllvYbY.png"), text: "I use it to create user flows, keep my design system organised in one place and develop design ideas." },
+  { name: "Figma", size: "lg", tags: ["Wireframes", "High-fidelity screens", "Prototypes"], group: "Design", icon: fr("eHcWZUoQ2rdpCiIODIF4uSgaJQ.png"), text: "My primary design tool. I use it for wireframes, high-fidelity screens and clickable prototypes." },
+  { name: "Canva", size: "md", tags: ["Logos", "Graphics"], group: "Design", icon: fr("NUc6L9C6fqCT2DVpeJjRkrP3YC8.png"), text: "I use it to create logos and supporting graphics that complement my interface designs." },
+  { name: "Framer", size: "md", tags: ["Interactive web design"], group: "Design", icon: fr("9X1Z8yR5V8MR5qXM9Ow81OL8s.png"), text: "I use it to design interactive, responsive websites and publish them as live pages." },
+  { name: "ChatGPT", size: "sm", tags: ["Secondary research"], group: "AI and Productivity", icon: fr("FB9Eo5TNIgUSVxRKjx4cmB2EQ.png"), text: "I use it for secondary research, gathering and organising insights that inform my design decisions." },
+  { name: "Claude", size: "sm", tags: ["User flows", "Design system"], group: "AI and Productivity", icon: fr("lcYzl5P6U5RK057UsMdnllvYbY.png"), text: "I use it to create user flows, keep my design system organised in one place and develop design ideas." },
 ];
 
 // evidenced=true means it appears in your current portfolio's process/tools content
